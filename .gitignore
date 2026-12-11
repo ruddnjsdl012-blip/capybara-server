@@ -1,0 +1,10 @@
+# 가상환경 (uv sync로 언제든 다시 만들 수 있음)
+.venv/
+
+# PyCharm 설정
+.idea/
+
+# 파이썬과 도구가 만드는 캐시
+__pycache__/
+*.py[cod]
+.ruff_cache/
