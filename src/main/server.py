@@ -14,10 +14,10 @@ def root():
     return "카피바라 서버"
 
 
-# GET /hello 요청에 인사를 JSON으로 돌려준다
+# GET /hello?name=몽일 요청에 이름을 넣어 인사한다
 @app.get("/hello")
-def hello():
-    return {"message": "안녕하세요"}
+def hello(name: str = "카피바라"):
+    return {"message": f"안녕하세요, {name}님"}
 
 
 # GET /image/capybara 요청에 카피바라 그림 파일을 돌려준다
@@ -41,3 +41,30 @@ def image(name: str):
 @app.get("/tables/attendance_reward")
 def attendance_reward():
     return FileResponse("tables/AttendanceRewardTable.csv")
+
+
+# GET /add?number1=1&number2=2 요청에 두 수를 더해 돌려준다
+@app.get("/add")
+def add(number1: int, number2: int):
+    return {"result": number1 + number2}
+
+
+# GET /sub?number1=5&number2=2 요청에 앞의 수에서 뒤의 수를 빼 돌려준다
+@app.get("/sub")
+def sub(number1: int, number2: int):
+    return {"result": number1 - number2}
+
+
+# GET /mul?number1=3&number2=4 요청에 두 수를 곱해 돌려준다
+@app.get("/mul")
+def mul(number1: int, number2: int):
+    return {"result": number1 * number2}
+
+
+# GET /div?number1=7&number2=2 요청에 앞의 수를 뒤의 수로 나눠 돌려준다
+@app.get("/div")
+def div(number1: int, number2: int):
+    # 0으로는 나눌 수 없으므로 400으로 답한다
+    if number2 == 0:
+        raise HTTPException(status_code=400, detail="0으로 나눌 수 없습니다.")
+    return {"result": number1 / number2}
