@@ -1,6 +1,7 @@
 # FastAPI는 파이썬에서 API 서버를 빠르게 만들어 주는 프레임워크
 import csv
 import os.path
+from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -143,18 +144,37 @@ def get_current_user(credentials=Depends(bearer_scheme)):
     return {"user_id": result.user.id, "email": result.user.email}
 
 
-# 계정마다 저장한 진행 데이터. 이메일이 키다
-players = {}
-
-
-# GET /player 요청에 로그인한 계정의 진행 데이터를 돌려준다. 저장한 적이 없으면 {}다
+# GET /player 요청에 player_data 테이블에서 로그인한 계정의 행을 찾아 진행 데이터를 돌려준다
 @app.get("/player")
 def get_player(user=Depends(get_current_user)):
-    return players.get(user["email"], {})
+    client = make_supabase_client()
+
+    result = (
+        client.table("player_data")
+        .select("data")
+        .eq("user_id", user["user_id"])
+        .execute()
+    )
+
+    # 아직 저장한 적이 없으면 빈 객체를 돌려준다
+    if not result.data:
+        return {}
+
+    return result.data[0]["data"]
 
 
-# POST /player 요청이 오면 로그인한 계정의 진행 데이터를 통째로 바꿔 저장한다
+# POST /player 요청이 오면 로그인한 계정의 행을 수정하거나, 없으면 새로 추가한다
 @app.post("/player")
 def save_player(player_data: dict, user=Depends(get_current_user)):
-    players[user["email"]] = player_data
+    client = make_supabase_client()
+
+    client.table("player_data").upsert(
+        {
+            "user_id": user["user_id"],
+            "data": player_data,
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+        },
+        on_conflict="user_id",
+    ).execute()
+
     return player_data
