@@ -1,0 +1,3 @@
+- API는 `src/main.py`에 둔다. 기존 주소와 응답 JSON 키를 유지한다.
+- 공통 설정과 Supabase 연결 코드는 `src/core/`에 둔다. 환경 변수 이름은 `.env.example`에 남기고 실제 키가 든 `.env`는 커밋하지 않는다.
+- 서버는 프로젝트 루트에서 `uv run uvicorn src.main:app --reload`로 켠다.
