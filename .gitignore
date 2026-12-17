@@ -8,3 +8,6 @@
 __pycache__/
 *.py[cod]
 .ruff_cache/
+
+# 비밀 값 (API 키, 비밀번호 등)
+.env
