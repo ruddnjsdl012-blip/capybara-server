@@ -56,6 +56,22 @@ def attendance_reward():
     return {"rewards": result.data}
 
 
+# GET /tables/upgrade_spec 요청에 upgrade_specs 테이블의 업그레이드 기획 값을 돌려준다
+@app.get("/tables/upgrade_spec")
+def upgrade_spec():
+    client = make_supabase_client()
+    result = (
+        client.table("upgrade_specs")
+        .select(
+            "type,display_name,description_format,cost_currency_type,"
+            "base_cost,cost_growth_rate,effect_per_level,max_level"
+        )
+        .order("type")
+        .execute()
+    )
+    return {"specs": result.data}
+
+
 # GET /calculate/add?number1=1&number2=2 요청에 두 수를 더해 돌려준다
 @app.get("/calculate/add")
 def add(number1: int, number2: int):
