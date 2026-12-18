@@ -1,5 +1,4 @@
 # FastAPI는 파이썬에서 API 서버를 빠르게 만들어 주는 프레임워크
-import csv
 import os.path
 from datetime import datetime, timezone
 
@@ -44,18 +43,17 @@ def image(name: str):
         raise HTTPException(status_code=404, detail="그런 이미지는 없습니다.")
 
 
-# GET /tables/attendance_reward 요청에 출석 보상표 CSV를 JSON으로 바꿔 돌려준다
+# GET /tables/attendance_reward 요청에 attendance_rewards 테이블의 보상표를 1일차부터 돌려준다
 @app.get("/tables/attendance_reward")
 def attendance_reward():
-    rewards = []
-    with open("tables/AttendanceRewardTable.csv", encoding="utf-8") as file:
-        for row in csv.DictReader(file):
-            rewards.append({
-                "day": int(row["day"]),
-                "type": row["type"],
-                "amount": int(row["amount"]),
-            })
-    return {"rewards": rewards}
+    client = make_supabase_client()
+    result = (
+        client.table("attendance_rewards")
+        .select("day,type,amount")
+        .order("day")
+        .execute()
+    )
+    return {"rewards": result.data}
 
 
 # GET /calculate/add?number1=1&number2=2 요청에 두 수를 더해 돌려준다
