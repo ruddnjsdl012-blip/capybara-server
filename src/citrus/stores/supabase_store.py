@@ -19,6 +19,16 @@ TABLE_CACHE_SECONDS = 60
 UNIQUE_VIOLATION = "23505"
 
 
+# 가입할 때 Supabase가 주는 오류 코드와, 플레이어에게 알려 줄 오류
+SIGN_UP_ERRORS = {
+    "user_already_exists": errors.email_exists,
+    "email_exists": errors.email_exists,
+    "over_email_send_rate_limit": errors.too_many_signups,
+    "over_request_rate_limit": errors.too_many_signups,
+    "weak_password": errors.weak_password,
+}
+
+
 # Supabase Auth와 데이터베이스를 쓰는 실제 저장소
 class SupabaseStore:
     name = "supabase"
@@ -31,20 +41,21 @@ class SupabaseStore:
 
     def register(self, email: str, password: str) -> None:
         try:
-            self._client().auth.sign_up({"email": email, "password": password})
-        except AuthApiError as error:
-            if error.code in ("user_already_exists", "email_exists"):
-                raise errors.email_exists() from error
-            raise errors.store_unavailable() from error
+            result = self._client().auth.sign_up({"email": email, "password": password})
         except (AuthError, httpx.HTTPError) as error:
-            raise errors.store_unavailable() from error
+            raise SIGN_UP_ERRORS.get(getattr(error, "code", None), errors.store_unavailable)() from error
+        if result.user is not None and result.user.identities == []:
+            # 메일 확인이 켜져 있으면 이미 있는 이메일에도 성공처럼 답하고 identities만 비워 둔다
+            raise errors.email_exists()
 
     def login(self, email: str, password: str) -> Session:
         try:
             result = self._client().auth.sign_in_with_password({"email": email, "password": password})
         except AuthApiError as error:
-            if error.code in ("invalid_credentials", "email_not_confirmed"):
+            if error.code == "invalid_credentials":
                 raise errors.invalid_credentials() from error
+            if error.code == "email_not_confirmed":
+                raise errors.email_not_confirmed() from error
             raise errors.store_unavailable() from error
         except (AuthError, httpx.HTTPError) as error:
             raise errors.store_unavailable() from error
