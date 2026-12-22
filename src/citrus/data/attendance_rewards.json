@@ -1,0 +1,9 @@
+[
+  {"day": 1, "kind": "minutes", "amount": 3, "label": "귤 3분치"},
+  {"day": 2, "kind": "minutes", "amount": 5, "label": "귤 5분치"},
+  {"day": 3, "kind": "fever", "amount": 1, "label": "대풍년"},
+  {"day": 4, "kind": "minutes", "amount": 8, "label": "귤 8분치"},
+  {"day": 5, "kind": "seed", "amount": 1, "label": "황금 씨앗 1개"},
+  {"day": 6, "kind": "minutes", "amount": 12, "label": "귤 12분치"},
+  {"day": 7, "kind": "seed", "amount": 3, "label": "황금 씨앗 3개"}
+]

@@ -1,0 +1,10 @@
+[
+  {"id": "duck", "sort_order": 1, "name": "오리 일꾼", "description": "떨어진 귤을 부지런히 주워 와요.", "base_cost": 15, "cost_growth": 1.15, "base_production": 0.5},
+  {"id": "tree", "sort_order": 2, "name": "귤나무", "description": "햇볕을 먹고 달콤한 귤을 맺어요.", "base_cost": 100, "cost_growth": 1.15, "base_production": 3},
+  {"id": "greenhouse", "sort_order": 3, "name": "비닐하우스", "description": "사계절 내내 귤이 자라요.", "base_cost": 1000, "cost_growth": 1.15, "base_production": 20},
+  {"id": "juicer", "sort_order": 4, "name": "귤 주스 가게", "description": "새콤한 소문이 옆 마을까지 퍼져요.", "base_cost": 10000, "cost_growth": 1.15, "base_production": 140},
+  {"id": "spa", "sort_order": 5, "name": "귤 온천", "description": "귤을 띄운 온천에 손님이 줄을 서요.", "base_cost": 95000, "cost_growth": 1.15, "base_production": 950},
+  {"id": "train", "sort_order": 6, "name": "귤 기차", "description": "칙칙폭폭, 전국으로 귤을 실어 날라요.", "base_cost": 900000, "cost_growth": 1.15, "base_production": 6500},
+  {"id": "airship", "sort_order": 7, "name": "귤 비행선", "description": "구름 너머 나라에도 귤을 배달해요.", "base_cost": 9000000, "cost_growth": 1.15, "base_production": 48000},
+  {"id": "worldtree", "sort_order": 8, "name": "귤 세계수", "description": "하늘에 닿는 전설의 귤나무예요.", "base_cost": 90000000, "cost_growth": 1.15, "base_production": 380000}
+]

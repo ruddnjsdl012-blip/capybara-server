@@ -1,0 +1,21 @@
+{
+  "click_base": 1,
+  "yuzu_min_interval": 50,
+  "yuzu_max_interval": 90,
+  "yuzu_lifetime": 12,
+  "harvest_multiplier": 7,
+  "harvest_duration": 25,
+  "hand_multiplier": 15,
+  "hand_duration": 12,
+  "windfall_bank_ratio": 0.15,
+  "windfall_max_seconds": 240,
+  "offline_ratio": 0.5,
+  "offline_min_seconds": 60,
+  "offline_max_seconds": 28800,
+  "cold_production_ratio": 0.5,
+  "cold_required_clicks": 120,
+  "cold_reward_multiplier": 1.25,
+  "rebirth_unit": 500000000,
+  "seed_bonus": 0.05,
+  "roulette_daily_spins": 3
+}

@@ -11,3 +11,7 @@ __pycache__/
 
 # 비밀 값 (API 키, 비밀번호 등)
 .env
+
+# 귤 농장 서버의 로컬 저장 파일과 설정
+.local/
+.env.citrus

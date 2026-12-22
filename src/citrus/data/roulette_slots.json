@@ -1,0 +1,8 @@
+[
+  {"slot_index": 0, "kind": "minutes", "amount": 1, "weight": 28, "label": "귤 1분치"},
+  {"slot_index": 1, "kind": "fever", "amount": 1, "weight": 14, "label": "대풍년"},
+  {"slot_index": 2, "kind": "minutes", "amount": 3, "weight": 22, "label": "귤 3분치"},
+  {"slot_index": 3, "kind": "seed", "amount": 1, "weight": 6, "label": "씨앗 1개"},
+  {"slot_index": 4, "kind": "minutes", "amount": 2, "weight": 20, "label": "귤 2분치"},
+  {"slot_index": 5, "kind": "minutes", "amount": 10, "weight": 10, "label": "귤 10분치"}
+]

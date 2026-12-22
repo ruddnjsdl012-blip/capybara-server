@@ -1,0 +1,17 @@
+# Render에 올릴 때 쓰는 설정. sync: false인 값은 사이트에서 직접 넣는다
+services:
+  - type: web
+    name: citrus-farm-server
+    runtime: docker
+    plan: free
+    branch: portfolio/citrus-farm
+    healthCheckPath: /citrus/health
+    envVars:
+      - key: CITRUS_STORE
+        value: supabase
+      - key: CITRUS_ALLOWED_ORIGINS
+        value: "*"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
