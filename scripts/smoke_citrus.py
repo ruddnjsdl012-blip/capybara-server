@@ -1,6 +1,6 @@
 """켜져 있는 귤 농장 서버에 가입, 저장, 불러오기, 출석, 룰렛, 토큰 갱신을 차례로 해 보는 점검 스크립트.
 
-시험 계정이 하나 만들어진다.
+시험 계정이 하나 만들어진다. 실제 Supabase에 가입할 때는 받아 볼 수 있는 이메일을 --email로 꼭 알려 준다.
 실행: uv run python scripts/smoke_citrus.py [--url http://127.0.0.1:8100] [--email 새이메일] [--password 비밀번호]
 """
 
@@ -15,7 +15,7 @@ import httpx
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://127.0.0.1:8100")
-    parser.add_argument("--email", default=f"citrus.test.{int(time.time())}@gmail.com")
+    parser.add_argument("--email")
     parser.add_argument("--password", default="citrus-test-1234")
     args = parser.parse_args()
     http = httpx.Client(base_url=args.url, timeout=20)
@@ -29,6 +29,11 @@ def main():
 
     health = step("서버와 기획 값 테이블", http.get("/citrus/health"))
     print(f"       저장소: {health['store']}")
+    if args.email is None:
+        # 남의 주소로 가입 메일이 가지 않도록, 가짜 주소는 로컬 저장소에서만 쓴다
+        if health["store"] != "local":
+            sys.exit("실제 서버에서는 --email로 받아 볼 수 있는 이메일을 알려 주세요.")
+        args.email = f"citrus.test.{int(time.time())}@example.com"
     step("기획 값", http.get("/citrus/specs"))
     step("공지", http.get("/citrus/notices"))
     account = {"email": args.email, "password": args.password}
