@@ -6,8 +6,8 @@ Unity 게임 「카피바라 귤 왕국」의 게임 서버입니다. 기존 `sr
 
 | 목적 | 명령 | 저장 위치 |
 | --- | --- | --- |
-| 개발 | `powershell -File scripts/run_citrus_local.ps1` | `.local/citrus_store.json` |
-| 실제 | `powershell -File scripts/run_citrus.ps1` | Supabase |
+| 개발 | `powershell -ExecutionPolicy Bypass -File scripts/run_citrus_local.ps1` | `.local/citrus_store.json` |
+| 실제 | `powershell -ExecutionPolicy Bypass -File scripts/run_citrus.ps1` | Supabase |
 
 실제 서버로 켜기 전에 `sql/citrus_farm.sql`을 Supabase의 SQL Editor에서 한 번 실행합니다.
 켠 뒤 `uv run python scripts/smoke_citrus.py`로 전체 흐름을 점검합니다. 시험 계정이 하나 만들어집니다.
