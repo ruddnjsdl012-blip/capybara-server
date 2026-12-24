@@ -12,6 +12,15 @@ Unity 게임 「카피바라 귤 왕국」의 게임 서버입니다. 기존 `sr
 실제 서버로 켜기 전에 `sql/citrus_farm.sql`을 Supabase의 SQL Editor에서 한 번 실행합니다.
 켠 뒤 `uv run python scripts/smoke_citrus.py`로 전체 흐름을 점검합니다. 시험 계정이 하나 만들어집니다.
 
+## 배포한 서버
+
+itch.io의 게임은 이 서버를 TypeScript로 옮긴 Supabase Edge Function을 부릅니다. 코드는 `supabase/functions/citrus/index.ts`입니다.
+주소, 규칙, 응답이 같으므로 한쪽을 고치면 다른 쪽도 함께 고칩니다.
+
+- 함수 이름은 `citrus`로 하고 Verify JWT를 끕니다. 로그인이 필요한 요청은 코드가 직접 확인합니다.
+- 키는 Supabase가 넣어 주므로 따로 적지 않습니다. 관리자 키는 쓰지 않습니다.
+- 점검: `uv run python scripts/smoke_citrus.py --url https://프로젝트.supabase.co/functions/v1 --email 받아볼수있는이메일`
+
 ## API
 
 | 요청 | 하는 일 | 로그인 |
